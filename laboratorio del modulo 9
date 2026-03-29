@@ -1,0 +1,64 @@
+tutorial 1
+
+sudo apt update
+sudo apt install wget apt-transport-https software-properties-common -y
+wget http://www.webmin.com/jcameron-key.asc
+sudo apt-key add jcameron-key.asc
+wget https://www.webmin.com/download/deb/webmin-current.deb
+sudo apt install ./webmin-current.deb
+sudo apt update
+sudo apt install webmin -y
+
+tutorial 2
+
+sudo apt update
+sudo apt install -y gnupg software-properties-common
+wget -O- https://apt.releases.hashicorp.com/gpg | gpg --dearmor | sudo tee /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update
+sudo apt install terraform -y
+nano main.tf
+terraform {
+  required_providers {
+    digitalocean = {
+      source  = "digitalocean/digitalocean"
+      version = "~> 2.0"
+    }
+  }
+}
+
+provider "digitalocean" {
+  token = "dop_v1_72f4aabea497a1db58c62394a98ab290047d9eb7a2c92ce79afe1e804350d>
+}
+
+resource "digitalocean_droplet" "vm" {
+  image  = "ubuntu-22-04-x64"
+  name   = "OS3vm"
+  region = "nyc1"
+  size   = "s-1vcpu-1gb"
+
+terraform init
+terraform apply
+terraform show
+ssh root@192.81.210.248
+
+tutorial 3
+
+sudo apt update
+sudo apt upgrade -y
+sudo apt install ansible -y
+ansible --version
+sudo adduser ansible
+sudo usermod -aG sudo ansible
+su - ansible
+ssh-keygen -t rsa -b 2048
+ssh-copy-id luis20240998@10.0.0.200
+ssh luis20240998@10.0.0.200
+exit
+
+winrm quickconfig -q
+winrm set winrm/config/service '@{AllowUnencrypted="true"}'
+winrm set winrm/config/service/auth '@{Basic="true"}'
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+net user ansible Password123! /add
+net localgroup Administrators ansible /add
